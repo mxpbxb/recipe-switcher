@@ -17,15 +17,15 @@ The idea comes from Polymorph by TheIllusiveC4.
 
 ## How it works
 
-Two mixins on `Recipes::find_with_dimensions` (with a small support module beside it) collect every crafting recipe the grid matches
-(not just the first) and make the chosen one. The buttons are drawn by the mod's
-`screen_render_post` hook.
+A small support module beside the game's crafting recipes finds every recipe a grid matches,
+not just the first. Hooks where the game makes a crafting result (`Menu::recompute` for menus,
+the inventory grid's `craft_recipe`, and a guest's inventory grid) ask the mod which recipe to
+make. The buttons are drawn by the mod's `screen_render_post` hook.
 
 On a server the server makes the result. A click sends the choice on the
-`recipe_switcher:choose` channel, and the server keeps it for that player. Mixins on the
-server's crafting (`Menu::recompute`, `Menu::on_take`, a guest's inventory grid) tell the mod
-whose grid it is. Others (the crafter block, mods' recipe lookups) use no one's choice. A
-server client also looks up its own grid, only so the buttons show.
+`recipe_switcher:choose` channel, and the server keeps it for that player and remakes their
+grid. A server client also looks up its own grid, only so the buttons show. The crafter block
+and mods' recipe lookups always get the game's own pick.
 
 ## Building
 
